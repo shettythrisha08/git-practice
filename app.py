@@ -1,2 +1,4 @@
-print("Hello")
-print("git day2")
+def greet(name):
+	return f"Hello,{name}!"
+print(greet("thrisha"))
+
