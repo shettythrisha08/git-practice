@@ -10,14 +10,14 @@ on :
       - master
 
   workflow_dispatch:
-  
+
 jobs : 
   first-job:
     runs-on : ubuntu-latest
 
     steps:
       - name : Print welcome message
-        run : echo "Hello! My first github Action workflow is running"
+        run : echo "Testing my pull request trigger"
 
       - name : Show present directory
         run : pwd
