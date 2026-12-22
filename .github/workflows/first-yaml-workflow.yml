@@ -17,10 +17,6 @@ on :
       - reopened
 
   workflow_dispatch:
-  
-  schedule:
-    - cron: '*/5 * * * *'
-
     
 jobs : 
   first-job:
