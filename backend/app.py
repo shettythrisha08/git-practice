@@ -1,2 +1,1 @@
-print("Testing GitHub Actions path filter")
-print("Backend updated!!!!!!!")
+print("Testing synchronize event")
