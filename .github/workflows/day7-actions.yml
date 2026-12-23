@@ -1,0 +1,25 @@
+name: "day7-actions.yml"
+
+on:
+  push:
+    branches: 
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout 
+        uses: actions/checkout@v4
+
+      - name: config python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: print
+        run: python --version 
+
+      - name: print completed
+        run: echo "GitHub Actions Day 7 completed"
