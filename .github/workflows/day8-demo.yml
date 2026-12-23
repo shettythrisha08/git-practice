@@ -30,7 +30,7 @@ jobs:
           echo "Job: $JOB_LEVEL"
           echo "Step: $STEP_LEVEL"
           echo "API key is configured"
-          echo "API Key: $API_KEY"
+          
           
       - name: Display github Context
         run: |
