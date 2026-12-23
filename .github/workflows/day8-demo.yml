@@ -1,0 +1,38 @@
+name: Day 8 - Environment and Secrets demo
+
+on:
+  workflow_dispatch:
+
+env:
+  WORKFLOW_LEVEL: "I am from workflow level"
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    env:
+      JOB_LEVEL: "I am from job level"
+
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Display configuration
+        env:
+          STEP_LEVEL: "I am from step level"
+          API_KEY: ${{ secrets.DEMO_API_KEY }}
+        run: |
+          echo "Application: ${{ vars.APP_NAME }}"
+          echo "Environment: ${{ vars.APP_ENV }}"
+          echo "AWS REGION: ${{ vars.AWS_REGION }}"
+          echo "Workflow: $WORKFLOW_LEVEL"
+          echo "Job: $JOB_LEVEL"
+          echo "Step: $STEP_LEVEL"
+          echo "API key is configured"
+          
+      - name: Display github Context
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Runner OS: ${{ runner.os }}"
