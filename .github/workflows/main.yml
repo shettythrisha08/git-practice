@@ -1,0 +1,21 @@
+
+name: Main Workflow
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  call-test:
+    uses: ./.github/workflows/reusable-test.yml
+    with:
+      python-version: "3.11"
+
+  display-result:
+    runs-on: ubuntu-latest
+    needs: call-test
+    steps:
+      - name: Display test result
+        run: echo "Test result: ${{ needs.call-test.outputs.test-result }}"
