@@ -18,4 +18,4 @@ jobs:
     needs: call-test
     steps:
       - name: Display test result
-        run: echo "Test result: ${{ needs.call-test.outputs.test-result }}"
+        run: 'echo "Test result: ${{ needs.call-test.outputs.test-result }}"'
